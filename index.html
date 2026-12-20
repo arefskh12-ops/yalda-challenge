@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yalda Challenge 🍉</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 22px 14px;
+    background: linear-gradient(145deg,#17152f,#381b39,#541d36);
+    color: white;
+    font-family: Tahoma,sans-serif;
+    text-align: center;
+}
+
+.container {
+    max-width: 460px;
+    margin: 25px auto;
+}
+
+h1 {
+    color: #ffd477;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #f3d9b8;
+    line-height: 2;
+}
+
+.card {
+    background: #fff8eb;
+    color: #35213a;
+    padding: 24px 18px;
+    border-radius: 22px;
+    margin-top: 25px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.watermelon {
+    font-size: 65px;
+    margin: 10px;
+}
+
+h2 {
+    color: #a51f43;
+}
+
+.clue {
+    background: #f3e7d6;
+    padding: 13px;
+    border-radius: 12px;
+    margin: 12px 0;
+    text-align: right;
+    line-height: 2;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #d5b9a1;
+    border-radius: 12px;
+    font-size: 24px;
+    text-align: center;
+    direction: ltr;
+    margin-top: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 13px;
+    background: #a51f43;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.secondary {
+    background: #57405f;
+}
+
+#result {
+    line-height: 2;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.progress {
+    color: #f8d68b;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.hint {
+    background: #f4e3bf;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 12px;
+    line-height: 2;
+    color: #543b27;
+    display: none;
+}
+
+.poem {
+    background: #f4e8d5;
+    color: #55283a;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 15px 0;
+    line-height: 2.5;
+    font-size: 16px;
+}
+
+.meaning {
+    background: #f0dfc8;
+    color: #49333c;
+    padding: 14px;
+    border-radius: 12px;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.footer {
+    color: #e7cbdc;
+    font-size: 12px;
+    margin-top: 28px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- صفحه شروع -->
+
+<section id="home" class="page active">
+
+    <div class="watermelon">🍉</div>
+
+    <h1>YALDA CHALLENGE</h1>
+
+    <p class="subtitle">
+        به چالش بزرگ شب یلدا خوش آمدی!
+        <br>
+        سه صندوقچه، سه رمز و یک هدیه ویژه!
+    </p>
+
+    <div class="card">
+        <h2>آماده‌ای؟ 🎁</h2>
+
+        <p>هوش خودت را امتحان کن و صندوقچه اسرار یلدا را باز کن!</p>
+
+        <button onclick="showPage('stage1')">
+            شروع ماجراجویی
+        </button>
+    </div>
+
+</section>
+
+
+<!-- مرحله اول -->
+
+<section id="stage1" class="page">
+
+    <h1>🍉 مرحله اول</h1>
+
+    <div class="progress">مرحله ۱ از ۳</div>
+
+    <div class="card">
+
+        <div class="watermelon">🔐</div>
+
+        <h2>رمز سه‌رقمی</h2>
+
+        <p>برای باز کردن صندوقچه، رمز آن را پیدا کن.</p>
+
+        <div class="clue">۱. رقم اول، دو برابر رقم آخر است.</div>
+
+        <div class="clue">۲. رقم وسط، سه واحد بیشتر از رقم آخر است.</div>
+
+        <div class="clue">۳. مجموع سه رقم برابر با ۱۱ است.</div>
+
+        <input id="answer1" type="text"
+        inputmode="numeric" maxlength="3"
+        placeholder="رمز سه‌رقمی">
+
+        <button onclick="checkAnswer(1,'452')">
+            بررسی پاسخ
+        </button>
+
+        <p id="result1"></p>
+
+        <button class="secondary" onclick="showHint(1)">
+            راهنمایی می‌خواهم
+        </button>
+
+        <div id="hint1" class="hint">
+            اگر رقم آخر را ۲ در نظر بگیری، رقم اول و وسط را می‌توانی پیدا کنی.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- مرحله دوم -->
+
+<section id="stage2" class="page">
+
+    <h1>🍉 مرحله دوم</h1>
+
+    <div class="progress">مرحله ۲ از ۳</div>
+
+    <div class="card">
+
+        <div class="watermelon">🔐</div>
+
+        <h2>رمز چهاررقمی</h2>
+
+        <p>این بار باید کمی بیشتر فکر کنی!</p>
+
+        <div class="clue">۱. رقم اول و آخر با هم برابرند.</div>
+
+        <div class="clue">۲. رقم دوم، دو برابر رقم اول است.</div>
+
+        <div class="clue">۳. رقم سوم، دو واحد کمتر از رقم دوم است.</div>
+
+        <div class="clue">۴. مجموع چهار رقم برابر با ۱۶ است.</div>
+
+        <input id="answer2" type="text"
+        inputmode="numeric" maxlength="4"
+        placeholder="رمز چهاررقمی">
+
+        <button onclick="checkAnswer(2,'3643')">
+            بررسی پاسخ
+        </button>
+
+        <p id="result2"></p>
+
+        <button class="secondary" onclick="showHint(2)">
+            راهنمایی می‌خواهم
+        </button>
+
+        <div id="hint2" class="hint">
+            رقم اول و آخر یکسان‌اند. از همین موضوع شروع کن!
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- مرحله سوم -->
+
+<section id="stage3" class="page">
+
+    <h1>🍉 مرحله سوم</h1>
+
+    <div class="progress">مرحله ۳ از ۳</div>
+
+    <div class="card">
+
+        <div class="watermelon">🔐</div>
+
+        <h2>رمز پنج‌رقمی</h2>
+
+        <p>آخرین صندوقچه! آیا می‌توانی آن را باز کنی؟</p>
+
+        <div class="clue">۱. رقم اول، دو برابر رقم آخر است.</div>
+
+        <div class="clue">۲. رقم دوم، یک واحد بیشتر از رقم آخر است.</div>
+
+        <div class="clue">۳. رقم سوم عدد ۵ است.</div>
+
+        <div class="clue">۴. رقم چهارم، دو واحد بیشتر از رقم اول است.</div>
+
+        <div class="clue">۵. مجموع پنج رقم برابر با ۲۰ است.</div>
+
+        <input id="answer3" type="text"
+        inputmode="numeric" maxlength="5"
+        placeholder="رمز پنج‌رقمی">
+
+        <button onclick="checkAnswer(3,'43562')">
+            بررسی پاسخ
+        </button>
+
+        <p id="result3"></p>
+
+        <button class="secondary" onclick="showHint(3)">
+            راهنمایی اول
+        </button>
+
+        <div id="hint3" class="hint">
+            از رقم سوم که ۵ است شروع کن. مجموع سه رقم اول و چهارم را در نظر بگیر.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- صندوقچه نهایی -->
+
+<section id="final" class="page">
+
+    <div class="watermelon">🎁</div>
+
+    <h1>تبریک! 🎉</h1>
+
+    <p class="subtitle">
+        تو هر سه مرحله را با موفقیت پشت سر گذاشتی!
+    </p>
+
+    <div class="card">
+
+        <h2>صندوقچه نهایی باز شد!</h2>
+
+        <div class="watermelon">📜</div>
+
+        <p>هدیه مخصوص تو یک فال از دیوان حافظ است.</p>
+
+        <button onclick="getFortune()">
+            دریافت فال حافظ
+        </button>
+
+        <div id="fortuneArea" style="display:none;">
+
+            <h2>🌹 فال حافظ تو</h2>
+
+            <div id="poem" class="poem"></div>
+
+            <div id="meaning" class="meaning"></div>
+
+            <button class="secondary" onclick="getFortune()">
+                گرفتن فال دیگر
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="footer">
+    ✨ شب یلدایتان پر از شادی و امید ✨
+</div>
+
+</div>
+
+
+<script>
+
+// جابه‌جایی بین صفحه‌ها
+
+function showPage(id) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    window.scrollTo(0,0);
+}
+
+
+// بررسی جواب معماها
+
+function checkAnswer(stage, correct) {
+
+    let input = document.getElementById('answer' + stage);
+    let result = document.getElementById('result' + stage);
+
+    if (input.value.trim() === correct) {
+
+        result.innerHTML = '🎉 آفرین! پاسخ درست است!';
+
+        result.style.color = 'green';
+
+        setTimeout(() => {
+
+            if (stage === 1) showPage('stage2');
+            if (stage === 2) showPage('stage3');
+            if (stage === 3) showPage('final');
+
+        }, 1200);
+
+    } else {
+
+        result.innerHTML = '❌ پاسخ درست نیست! دوباره تلاش کن.';
+
+        result.style.color = '#c12745';
+
+    }
+
+}
+
+
+// نمایش راهنمایی
+
+function showHint(stage) {
+
+    document.getElementById('hint' + stage).style.display = 'block';
+
+}
+
+
+// فال‌های حافظ
+
+const fortunes = [
+
+{
+poem: `الا یا ایها الساقی ادر کاسا و ناولها
+که عشق آسان نمود اول ولی افتاد مشکل‌ها`,
+meaning: 'گاهی رسیدن به خواسته‌ها آسان نیست، اما با صبر و امید می‌توان از دشواری‌ها عبور کرد.'
+},
+
+{
+poem: `یوسف گمگشته بازآید به کنعان غم مخور
+کلبه احزان شود روزی گلستان غم مخور`,
+meaning: 'روزهای سخت همیشگی نیستند و امید به بهتر شدن آینده را نباید از دست داد.'
+},
+
+{
+poem: `اگر آن ترک شیرازی به دست آرد دل ما را
+به خال هندویش بخشم سمرقند و بخارا را`,
+meaning: 'این شعر از ارزش عشق و زیبایی و بزرگی احساسات انسانی سخن می‌گوید.'
+},
+
+{
+poem: `دوش دیدم که ملائک در میخانه زدند
+گل آدم بسرشتند و به پیمانه زدند`,
+meaning: 'به زیبایی آفرینش و ارزش وجود انسان فکر کن؛ زندگی را با نگاه تازه‌ای ببین.'
+},
+
+{
+poem: `رسید مژده که ایام غم نخواهد ماند
+چنان نماند و چنین نیز هم نخواهد ماند`,
+meaning: 'هیچ شرایطی برای همیشه باقی نمی‌ماند؛ به روزهای روشن امیدوار باش.'
+},
+
+{
+poem: `سحر ز هاتف غیبم رسید مژده به گوش
+که دور شاه شجاع است می دلیر بنوش`,
+meaning: 'گاهی پس از انتظار، فرصت‌های تازه‌ای از راه می‌رسند؛ آماده استقبال از آن‌ها باش.'
+},
+
+{
+poem: `به ملازمان سلطان که رساند این دعا را
+که به شکر پادشاهی ز نظر مران گدا را`,
+meaning: 'مهربانی و فروتنی را فراموش نکن و قدر آدم‌های اطرافت را بدان.'
+},
+
+{
+poem: `صلاح کار کجا و من خراب کجا
+ببین تفاوت ره از کجاست تا به کجا`,
+meaning: 'برای رسیدن به هدف، باید خودت را بشناسی و مسیرت را با دقت انتخاب کنی.'
+},
+
+{
+poem: `بر سر آنم که گر ز دست برآید
+دست به کاری زنم که غصه سرآید`,
+meaning: 'به جای تسلیم شدن در برابر مشکلات، برای بهتر کردن شرایط قدم بردار.'
+},
+
+{
+poem: `دلا دیدی که آن فرزانه فرزند
+چه دید اندر خم این طاق رنگین`,
+meaning: 'دنیا پر از راز و شگفتی است؛ با کنجکاوی و تفکر به زندگی نگاه کن.'
+}
+
+];
+
+
+// انتخاب تصادفی فال
+
+function getFortune() {
+
+    let index = Math.floor(Math.random() * fortunes.length);
+
+    document.getElementById('poem').innerText =
+        fortunes[index].poem;
+
+    document.getElementById('meaning').innerText =
+        '🌿 مفهوم فال: ' + fortunes[index].meaning;
+
+    document.getElementById('fortuneArea').style.display = 'block';
+
+}
+
+</script>
+
+</body>
+</html>
